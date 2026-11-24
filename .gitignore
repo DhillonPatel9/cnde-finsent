@@ -221,3 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Project-specific
+.env
+data/
+*.parquet
+fnspid/
+*.csv
+!Docs/profiling/*.csv
+.DS_Store
+.ipynb_checkpoints/
