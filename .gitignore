@@ -231,3 +231,12 @@ fnspid/
 !Docs/profiling/*.csv
 .DS_Store
 .ipynb_checkpoints/
+# Project-specific (append to the GitHub Python .gitignore)
+.env
+data/
+*.parquet
+fnspid/
+*.csv
+!Docs/profiling/*.csv
+.DS_Store
+.ipynb_checkpoints/

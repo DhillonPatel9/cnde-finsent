@@ -1,0 +1,5 @@
+duckdb
+pandas
+requests
+python-dotenv
+huggingface_hub

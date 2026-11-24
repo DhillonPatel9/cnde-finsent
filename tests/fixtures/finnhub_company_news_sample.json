@@ -1,0 +1,57 @@
+[
+  {
+    "category": "company",
+    "datetime": 1795541974,
+    "headline": "Nike Sells Shoes. Can It Stop Paying For AI?",
+    "id": 144086706,
+    "image": "https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png",
+    "related": "GOOG",
+    "source": "Yahoo",
+    "summary": "Today's big story: Nvidia Added $954 Billion In A Day. Is Jensen Huang Too Big To Fire.",
+    "url": "https://finnhub.io/api/news?id=9377cbd05c3447905d4e409550db73bd3931cdc2609f761ed6c4b0a27887f5f2"
+  },
+  {
+    "category": "company",
+    "datetime": 1795541080,
+    "headline": "Why Did Alphabet Stock Move?",
+    "id": 144086674,
+    "image": "https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png",
+    "related": "GOOG",
+    "source": "Yahoo",
+    "summary": "Today's big story: Nvidia Added $954 Billion In A Day. Is Jensen Huang Too Big To Fire.",
+    "url": "https://finnhub.io/api/news?id=b3b5d01ea58f56ba93d025d546bd00caba78ab0ebd22e1ebccec2f606f0649a2"
+  },
+  {
+    "category": "company",
+    "datetime": 1795539245,
+    "headline": "Broadcom Stocks Fall 3.98% as Google TPU Order Report Clouds AI Outlook",
+    "id": 144086733,
+    "image": "https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png",
+    "related": "GOOG",
+    "source": "Yahoo",
+    "summary": "A supply-chain report of 1 million fewer Google TPU chips in 2027 hit Broadcom two weeks before results.",
+    "url": "https://finnhub.io/api/news?id=661e3d44ce571fcc9de6946b2aa23eb12f7e8c94aea0758ea647151c6ddadb45"
+  },
+  {
+    "category": "company",
+    "datetime": 1795538535,
+    "headline": "Amazon Makes $7.5 Billion AI Move to Challenge Nvidia",
+    "id": 144086718,
+    "image": "https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png",
+    "related": "GOOG",
+    "source": "Yahoo",
+    "summary": "The battle for cheaper computing is taking another turn.",
+    "url": "https://finnhub.io/api/news?id=c106181f27b22d86feec4230720d0fcfd38ed81de2fa747ec1606b3560a6c9b4"
+  },
+  {
+    "category": "company",
+    "datetime": 1795538220,
+    "headline": "Amazon\u2019s $7.5 billion Decart tech deal makes Wedbush\u2019s case for chip choice",
+    "id": 144086719,
+    "image": "https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_finance_2.png",
+    "related": "GOOG",
+    "source": "Yahoo",
+    "summary": "Amazon.com Inc (NASDAQ:AMZN) plans to acquire Decart\u2019s AI technology and hire its co-founders and research team in a deal Bloomberg values at about $7.5 billion, a move Wedbush sees as a step toward reducing reliance on Nvidia Corp (NASDAQ:NVDA, XETRA:NVD) CUDA software. The technology behind...",
+    "url": "https://finnhub.io/api/news?id=96fcd7edc3b7334aedd9595224573cff160f7fdfb3fbdc308d7581ce0e89303e"
+  }
+]
