@@ -3,3 +3,4 @@ pandas
 requests
 python-dotenv
 huggingface_hub
+google-cloud-storage
