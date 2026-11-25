@@ -1,0 +1,25 @@
+# Daily ingestion job: fetches new prices (Tiingo) and news (Finnhub),
+# lands raw JSON in GCS, and logs the run to Cloud SQL.
+#
+# Build (from repo root):  docker build -f Docker/Dockerfile.ingest -t daily-ingest .
+# Deployed to Cloud Run Jobs by Docker/deploy_ingest.sh.
+
+FROM python:3.12-slim
+
+# Unbuffered output so logs stream to Cloud Logging; New York time so "today" matches the market.
+ENV PYTHONUNBUFFERED=1 \
+    TZ=America/New_York
+
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends tzdata \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+# Install dependencies first so code changes don't invalidate this cached layer.
+COPY Docker/requirements-ingest.txt .
+RUN pip install --no-cache-dir -r requirements-ingest.txt
+
+COPY Scripts/ingestion/ Scripts/ingestion/
+
+CMD ["python", "Scripts/ingestion/daily_ingest.py"]

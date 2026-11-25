@@ -1,0 +1,13 @@
+# Keep secrets, data, and local environments out of Docker images.
+.env
+.venv/
+data/
+fnspid/
+*.parquet
+.git/
+**/__pycache__/
+*.pyc
+tests/
+Docs/
+Video/
+BI/
