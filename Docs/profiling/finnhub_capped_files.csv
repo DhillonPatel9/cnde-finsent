@@ -1,0 +1,9 @@
+ticker,_extract_date,from,to,window_days,records,_source_file
+NVDA,2026-11-24,2026-03-17,2026-03-17,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-24/2026-03-17_2026-03-17_20261125T010351Z-1404cc.json
+NVDA,2026-11-24,2026-06-01,2026-06-01,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-24/2026-06-01_2026-06-01_20261125T010351Z-1404cc.json
+NVDA,2026-11-24,2026-06-09,2026-06-09,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-24/2026-06-09_2026-06-09_20261125T010351Z-1404cc.json
+NVDA,2026-11-24,2026-11-12,2026-11-12,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-24/2026-11-12_2026-11-12_20261125T010351Z-1404cc.json
+NVDA,2026-11-24,2026-11-23,2026-11-23,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-24/2026-11-23_2026-11-23_20261125T010351Z-1404cc.json
+NVDA,2026-11-25,2026-11-23,2026-11-23,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-25/2026-11-23_2026-11-23_20261125T204008Z-bfeb2a.json
+NVDA,2026-11-25,2026-11-23,2026-11-23,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-25/2026-11-23_2026-11-23_20261125T210006Z-41b355.json
+NVDA,2026-11-25,2026-11-23,2026-11-23,1,250,landing/source=finnhub/dataset=company_news/ticker=NVDA/extract_date=2026-11-25/2026-11-23_2026-11-23_20261125T210849Z-e24ed4.json

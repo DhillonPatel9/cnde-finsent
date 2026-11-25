@@ -1,0 +1,35 @@
+source,field,type,example,description
+finnhub,category,str,company,Finnhub news category (e.g. 'company')
+finnhub,datetime,int64,1764540180,"Publish time, Unix seconds, UTC"
+finnhub,headline,str,AMD plans frustrating GPU chip change,Article headline (text scored by FinBERT)
+finnhub,id,int64,137649635,Finnhub article id (natural key)
+finnhub,image,str,https://s.yimg.com/rz/stage/p/yahoo_finance_en-US_h_p_financ…,Thumbnail URL (often blank)
+finnhub,related,str,AMD,Ticker the article was requested for
+finnhub,source,str,Yahoo,Publisher name
+finnhub,summary,str,AMD plans to boost the price of Radeon GPUs by 10% in early …,Short article summary from Finnhub
+finnhub,url,str,https://finnhub.io/api/news?id=85bf402268c8f0f567265ad4409bb…,Article URL
+fnspid,Date,str,2024-01-09 00:00:00 UTC,Publish timestamp as string (UTC)
+fnspid,Article_title,str,Is iShares Semiconductor ETF (SOXX) a Strong ETF Right Now?,Article headline
+fnspid,Stock_symbol,str,AMD,Ticker the article is tagged with
+fnspid,Url,str,https://www.nasdaq.com/articles/is-ishares-semiconductor-etf…,Article URL (natural key; hashed for article_id)
+fnspid,Publisher,str,Benzinga Newsdesk,Publisher name
+fnspid,Lsa_summary,str,"Taking into account individual holdings, Advanced Micro Devi…",Extractive (LSA) summary from the FNSPID authors
+tiingo_prices,date,str,2018-12-03T00:00:00.000Z,Trading date (ISO timestamp at 00:00 UTC)
+tiingo_prices,close,float64,23.71,Raw close
+tiingo_prices,high,float64,23.75,Raw high
+tiingo_prices,low,float64,22.37,Raw low
+tiingo_prices,open,float64,22.48,Raw open
+tiingo_prices,volume,int64,139605406,Raw share volume
+tiingo_prices,adjClose,float64,23.71,Adjusted close (use for returns)
+tiingo_prices,adjHigh,float64,23.75,Adjusted high
+tiingo_prices,adjLow,float64,22.37,Adjusted low
+tiingo_prices,adjOpen,float64,22.48,Split/dividend-adjusted open
+tiingo_prices,adjVolume,int64,139605406,Split-adjusted volume
+tiingo_prices,divCash,float64,0.0,Cash dividend paid on this date
+tiingo_prices,splitFactor,float64,1.0,Split factor on this date (1.0 = none)
+tiingo_meta,ticker,str,AMD,
+tiingo_meta,name,str,Advanced Micro Devices Inc,
+tiingo_meta,description,str,"Advanced Micro Devices, Inc. (AMD) is a global semiconductor…",
+tiingo_meta,startDate,str,1983-03-21,
+tiingo_meta,endDate,str,2026-11-24,
+tiingo_meta,exchangeCode,str,NASDAQ,

@@ -1,0 +1,8 @@
+source,check,rows,unique,duplicates,dup_pct,note
+finnhub,id (global),140268,107365,32903,23.457,"23,403 ids legitimately tagged to >1 ticker"
+finnhub,pass 1: id + ticker,140268,135489,4779,3.407,overlap/boundary duplicates
+finnhub,url + ticker,140268,135489,4779,3.407,
+finnhub,pass 2: norm headline + ticker + date (after pass 1),135489,135457,32,0.024,syndicated copies
+fnspid,pass 1: url + ticker,93423,93396,27,0.029,
+fnspid,pass 2: norm headline + ticker + date (after pass 1),93396,91594,1802,1.929,syndicated copies
+tiingo_prices,ticker + trade_date,20170,20050,120,0.595,expected: 5-day re-fetch overlap

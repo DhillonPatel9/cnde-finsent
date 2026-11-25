@@ -1,0 +1,7 @@
+check,rows
+high < low,0
+"close outside [low, high]",0
+non-positive close or adjClose,0
+zero volume,0
+|adj daily return| > 50%,0
+business days with no price row (≈ market holidays),77

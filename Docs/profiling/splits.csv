@@ -1,0 +1,6 @@
+ticker,trade_date,splitFactor,interpretation
+GOOG,2022-07-18,20.0,forward split 20:1
+MRK,2021-06-03,1.048,"non-integer factor: corporate-action adjustment (e.g. spin-off), not a split"
+NVDA,2021-07-20,4.0,forward split 4:1
+NVDA,2024-06-10,10.0,forward split 10:1
+WMT,2024-02-26,3.0,forward split 3:1
