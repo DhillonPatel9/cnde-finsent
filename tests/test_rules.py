@@ -23,8 +23,23 @@ def test_missing_values_are_empty():
     assert normalize_headline("?!") == ""
 
 
-def test_accents_and_underscores():
-    assert normalize_headline("Nestlé_beats  estimates") == "nestlé beats estimates"
+def test_accents_kept_symbols_and_underscores_removed():
+    assert normalize_headline("Nestlé beats -- estimates") == "nestlé beats estimates"
+    assert normalize_headline("snake_case & co") == "snakecase co"
+
+
+def test_removed_symbol_does_not_leave_double_space():
+    # regression: Photon read the old '(?U)' regex flag as 'ungreedy', leaving "music  electronics"
+    assert normalize_headline("Music & Electronics Stores") == "music electronics stores"
+    assert normalize_headline("Huang  - report") == "huang report"
+
+
+def test_curly_quotes_and_dashes():
+    assert normalize_headline("AMD Stock\u2019s Rally \u2013 Chip Stocks") == "amd stocks rally chip stocks"
+
+
+def test_non_ascii_space_removed_like_spark():
+    assert normalize_headline("a\u00a0b c") == "ab c"
 
 
 # ---- trading-date alignment

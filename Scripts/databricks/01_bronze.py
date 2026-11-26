@@ -1,5 +1,4 @@
 # Databricks notebook source
-# ruff: noqa: F821  (spark, dbutils, display are provided by Databricks)
 # MAGIC %md
 # MAGIC # Step 12: Bronze layer
 # MAGIC
@@ -17,6 +16,7 @@
 
 # COMMAND ----------
 
+# ruff: noqa: F821  (spark, dbutils, display are provided by Databricks)
 CATALOG, SCHEMA = "cnde", "finsent"
 LANDING = f"/Volumes/{CATALOG}/{SCHEMA}/landing"
 CHECKPOINTS = f"/Volumes/{CATALOG}/{SCHEMA}/checkpoints"

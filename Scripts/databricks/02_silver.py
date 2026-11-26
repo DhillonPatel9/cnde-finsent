@@ -1,5 +1,4 @@
 # Databricks notebook source
-# ruff: noqa: F821  (spark, dbutils, display are provided by Databricks)
 # MAGIC %md
 # MAGIC # Step 13: Silver layer
 # MAGIC
@@ -20,6 +19,7 @@
 
 # COMMAND ----------
 
+# ruff: noqa: F821  (spark, dbutils, display are provided by Databricks)
 import os
 import sys
 from datetime import UTC, datetime
@@ -46,11 +46,10 @@ def blank_to_null(c):
 
 
 def spark_normalize(c):
-    """Spark mirror of rules.normalize_headline."""
+    """Spark mirror of rules.normalize_headline. No inline regex flags: '(?U)' means 'ungreedy' on Photon."""
     x = F.lower(F.coalesce(c, F.lit("")))
-    x = F.regexp_replace(x, r"(?U)[^\w\s]", "")
-    x = F.regexp_replace(x, "_+", " ")
-    x = F.regexp_replace(x, r"(?U)\s+", " ")
+    x = F.regexp_replace(x, r"[^\p{L}\p{N}\s]", "")
+    x = F.regexp_replace(x, r"\s+", " ")
     return F.trim(x)
 
 

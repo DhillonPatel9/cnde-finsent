@@ -7,7 +7,6 @@ from __future__ import annotations
 
 import bisect
 import math
-import re
 from collections.abc import Sequence
 from datetime import UTC, date, datetime, time, timedelta
 from zoneinfo import ZoneInfo
@@ -15,23 +14,24 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 MARKET_CLOSE = time(16, 0)
 
-_PUNCT = re.compile(r"[^\w\s]")
-_UNDERSCORE = re.compile(r"_+")
-_WS = re.compile(r"\s+")
+# Whitespace as Spark's (Java/Photon) `\\s` sees it: ASCII only. Anything else that is not a letter or number is dropped.
+_ASCII_WS = " \t\n\r\f\v"
 
 
 def normalize_headline(text: object) -> str:
     """Normalize a headline for syndicated-duplicate detection.
 
-    Lowercase, punctuation stripped, underscores to spaces, whitespace collapsed.
-    None / NaN / blank -> "" (callers treat "" as 'no headline', never as a duplicate key).
-    Mirrored in Spark by `lower` + `regexp_replace('(?U)[^\\w\\s]', '')` + `'_+' -> ' '` + `'(?U)\\s+' -> ' '` + `trim`.
+    Lowercase; keep only letters, numbers and ASCII whitespace (punctuation, symbols, underscores and
+    non-ASCII spaces are removed); collapse whitespace; trim. None / NaN / blank -> "" (callers treat ""
+    as 'no headline', never as a duplicate key).
+
+    Mirrored in Spark (identical on Java regex and Photon/RE2) by:
+    `lower` -> `regexp_replace('[^\\p{L}\\p{N}\\s]', '')` -> `regexp_replace('\\s+', ' ')` -> `trim`.
     """
     if text is None or (isinstance(text, float) and math.isnan(text)):
         return ""
-    t = _PUNCT.sub("", str(text).lower())
-    t = _UNDERSCORE.sub(" ", t)
-    return _WS.sub(" ", t).strip()
+    kept = "".join(ch for ch in str(text).lower() if ch.isalpha() or ch.isnumeric() or ch in _ASCII_WS)
+    return " ".join(kept.split())
 
 
 def candidate_session_date(published_utc: datetime, date_only: bool = False) -> date:
