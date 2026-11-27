@@ -38,8 +38,16 @@ def test_curly_quotes_and_dashes():
     assert normalize_headline("AMD Stock\u2019s Rally \u2013 Chip Stocks") == "amd stocks rally chip stocks"
 
 
-def test_non_ascii_space_removed_like_spark():
-    assert normalize_headline("a\u00a0b c") == "ab c"
+def test_unicode_spaces_become_spaces():
+    # regression: FNSPID/Finnhub headlines use non-breaking spaces between words
+    assert normalize_headline("Is\u00a0ACM Research, Inc. (ACMR)\u00a0A Good Stock\u00a0To\u00a0Buy Now?") == (
+        "is acm research inc acmr a good stock to buy now"
+    )
+    assert normalize_headline("a\u2009b\u3000c\tdon\u2028e") == "a b c don e"
+
+
+def test_zero_width_and_emoji_removed():
+    assert normalize_headline("NVDA\u200b \U0001F680 soars") == "nvda soars"
 
 
 # ---- trading-date alignment

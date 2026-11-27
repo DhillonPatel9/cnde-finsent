@@ -28,7 +28,12 @@ from pyspark.sql import Window as W
 from pyspark.sql import functions as F
 
 sys.path.insert(0, os.path.abspath(".."))  # Scripts/ inside the Git folder
-from transform.rules import normalize_headline, trading_date_for  # noqa: E402, RUF100
+import importlib  # noqa: E402, RUF100
+
+import transform.rules  # noqa: E402, RUF100
+
+importlib.reload(transform.rules)  # always use the rules.py just pulled, never a copy cached by an earlier run
+from transform.rules import SPARK_SPACE_CLASS, normalize_headline, trading_date_for  # noqa: E402, RUF100
 
 spark.conf.set("spark.sql.session.timeZone", "UTC")  # all timestamp <-> date conversions in UTC
 
@@ -48,8 +53,9 @@ def blank_to_null(c):
 def spark_normalize(c):
     """Spark mirror of rules.normalize_headline. No inline regex flags: '(?U)' means 'ungreedy' on Photon."""
     x = F.lower(F.coalesce(c, F.lit("")))
-    x = F.regexp_replace(x, r"[^\p{L}\p{N}\s]", "")
-    x = F.regexp_replace(x, r"\s+", " ")
+    x = F.regexp_replace(x, SPARK_SPACE_CLASS, " ")  # every kind of space -> ' '
+    x = F.regexp_replace(x, r"[^\p{L}\p{N} ]", "")  # keep letters, numbers, spaces
+    x = F.regexp_replace(x, " +", " ")
     return F.trim(x)
 
 

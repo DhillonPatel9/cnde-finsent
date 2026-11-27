@@ -14,24 +14,25 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 MARKET_CLOSE = time(16, 0)
 
-# Whitespace as Spark's (Java/Photon) `\\s` sees it: ASCII only. Anything else that is not a letter or number is dropped.
-_ASCII_WS = " \t\n\r\f\v"
-
-
 def normalize_headline(text: object) -> str:
     """Normalize a headline for syndicated-duplicate detection.
 
-    Lowercase; keep only letters, numbers and ASCII whitespace (punctuation, symbols, underscores and
-    non-ASCII spaces are removed); collapse whitespace; trim. None / NaN / blank -> "" (callers treat ""
-    as 'no headline', never as a duplicate key).
+    Lowercase; every whitespace character (including non-breaking and other Unicode spaces) becomes a space;
+    anything that is not a letter, number or space is removed (punctuation, symbols, underscores, emoji);
+    whitespace collapsed; trimmed. None / NaN / blank -> "" (callers treat "" as 'no headline', never as a
+    duplicate key).
 
-    Mirrored in Spark (identical on Java regex and Photon/RE2) by:
-    `lower` -> `regexp_replace('[^\\p{L}\\p{N}\\s]', '')` -> `regexp_replace('\\s+', ' ')` -> `trim`.
+    Mirrored in Spark by SPARK_SPACE_CLASS -> ' ', then '[^\\p{L}\\p{N} ]' -> '', then ' +' -> ' ', then trim.
+    Those patterns use no inline flags, so Java regex and Photon (RE2) treat them identically.
     """
     if text is None or (isinstance(text, float) and math.isnan(text)):
         return ""
-    kept = "".join(ch for ch in str(text).lower() if ch.isalpha() or ch.isnumeric() or ch in _ASCII_WS)
+    kept = "".join(" " if ch.isspace() else ch for ch in str(text).lower() if ch.isspace() or ch.isalpha() or ch.isnumeric())
     return " ".join(kept.split())
+
+
+# Exactly the characters Python's str.isspace() accepts: Unicode separators (Z*) plus the ASCII and C1 controls it counts.
+SPARK_SPACE_CLASS = r"[\p{Z}\t\n\x{0B}\f\r\x{1C}-\x{1F}\x{85}]"
 
 
 def candidate_session_date(published_utc: datetime, date_only: bool = False) -> date:
