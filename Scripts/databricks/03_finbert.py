@@ -17,7 +17,7 @@
 
 # COMMAND ----------
 
-# MAGIC %pip install transformers torch --quiet
+# MAGIC %pip install transformers torch torchvision --quiet
 
 # COMMAND ----------
 
@@ -26,6 +26,7 @@ dbutils.library.restartPython()
 # COMMAND ----------
 
 # ruff: noqa: F821  (spark, dbutils, display are provided by Databricks)
+import inspect
 import os
 import time
 from datetime import UTC, datetime
@@ -33,6 +34,7 @@ from datetime import UTC, datetime
 import mlflow
 import torch
 import transformers
+from huggingface_hub import model_info
 from mlflow import MlflowClient
 from mlflow.models.signature import ModelSignature
 from mlflow.types.schema import ColSpec, Schema
@@ -61,8 +63,8 @@ print(f"mode={MODE} | cpus={os.cpu_count()} | transformers {transformers.__versi
 
 # COMMAND ----------
 
-clf = pipeline("text-classification", model=HF_REPO, top_k=None, device=-1)
-HF_COMMIT = getattr(clf.model.config, "_commit_hash", None) or "unknown"
+HF_COMMIT = model_info(HF_REPO).sha  # exact weights; also the key used to find the registered MLflow version
+clf = pipeline("text-classification", model=HF_REPO, revision=HF_COMMIT, top_k=None, device=-1)
 
 mlflow.set_registry_uri("databricks-uc")
 user = spark.sql("SELECT current_user()").first()[0]
@@ -90,7 +92,7 @@ try:
                                "transformers": transformers.__version__, "torch": torch.__version__})
             mlflow.transformers.log_model(
                 transformers_model=clf,
-                artifact_path="finbert",
+                **{"name" if "name" in inspect.signature(mlflow.transformers.log_model).parameters else "artifact_path": "finbert"},
                 signature=SIGNATURE,
                 input_example=["Shares rally after the company beats earnings estimates"],
                 registered_model_name=REGISTERED,
