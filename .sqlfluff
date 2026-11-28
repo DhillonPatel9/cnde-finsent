@@ -1,0 +1,4 @@
+[sqlfluff]
+# Lint files of any size (default skips files over 20 KB,
+# which would silently skip snowflake_load.sql and snowflake_task.sql)
+large_file_skip_byte_limit = 0
