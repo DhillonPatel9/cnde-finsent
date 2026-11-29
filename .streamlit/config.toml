@@ -1,0 +1,9 @@
+# Global visual theme for the FinSent dashboard
+
+[theme]
+base = "light"
+primaryColor = "#2563EB"
+backgroundColor = "#F8FAFC"
+secondaryBackgroundColor = "#EAF0F7"
+textColor = "#10233F"
+font = "sans serif"

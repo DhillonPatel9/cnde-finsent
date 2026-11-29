@@ -1,0 +1,25 @@
+
+# Exclude credentials and sensitive files
+.env
+.env.*
+**/secrets.toml
+**/*.pem
+**/*.p8
+**/*.key
+
+# Exclude local environments and caches
+.venv/
+.git/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+
+# Exclude data and unrelated project components
+data/
+fnspid/
+*.parquet
+tests/
+Docs/
+Video/
+Scripts/

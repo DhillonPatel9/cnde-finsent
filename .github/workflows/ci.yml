@@ -1,0 +1,198 @@
+
+name: CI
+
+# Run automated checks on pushes and pull requests
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+
+  # ==========================================================
+  # JOB 1: PYTHON LINTING AND AUTOMATED TESTS
+  # ==========================================================
+
+  python-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -r requirements.txt
+          python -m pip install pytest ruff
+
+      # Report existing project-wide linting violations
+      - name: Python linting
+        continue-on-error: true
+        run: python -m ruff check .
+
+      # Enforce linting standards for the dashboard
+      - name: Dashboard linting
+        run: python -m ruff check BI/ tests/test_dashboard.py
+
+      # Run transformation and dashboard tests
+      - name: Run automated tests
+        run: python -m pytest tests/ -v
+
+
+  # ==========================================================
+  # JOB 2: SQL VALIDATION
+  # ==========================================================
+
+  sql-checks:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install SQLFluff
+        run: python -m pip install sqlfluff
+
+      # Validate Snowflake warehouse SQL
+      - name: Snowflake SQL linting
+        run: |
+          python -m sqlfluff lint --dialect snowflake \
+            analytics.sql \
+            snowflake_ddl.sql \
+            snowflake_load.sql \
+            snowflake_task.sql
+
+      # Preserve existing PostgreSQL formatting conventions
+      - name: PostgreSQL SQL linting
+        run: |
+          python -m sqlfluff lint --dialect postgres \
+            --exclude-rules LT01,LT02,LT05,LT09,AM05,AL01,AL03,ST09 \
+            Scripts/sql/oltp_schema.sql \
+            Scripts/sql/oltp_seed.sql
+
+
+  # ==========================================================
+  # JOB 3: POSTGRESQL INTEGRATION TESTING
+  # ==========================================================
+
+  postgres-integration:
+    runs-on: ubuntu-latest
+
+    # Temporary PostgreSQL database for testing only
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: ci_user
+          POSTGRES_PASSWORD: ci_test_password
+          POSTGRES_DB: cnde_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U ci_user -d cnde_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+
+    env:
+      PGHOST: localhost
+      PGPORT: 5432
+      PGUSER: ci_user
+      PGPASSWORD: ci_test_password
+      PGDATABASE: cnde_test
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y postgresql-client
+
+      # Create the OLTP tables and constraints
+      - name: Execute OLTP schema
+        run: |
+          psql -v ON_ERROR_STOP=1 \
+            -f Scripts/sql/oltp_schema.sql
+
+      # Populate reference data
+      - name: Execute OLTP seed
+        run: |
+          psql -v ON_ERROR_STOP=1 \
+            -f Scripts/sql/oltp_seed.sql
+
+      # Verify expected reference data counts
+      - name: Validate seeded records
+        run: |
+          check_count() {
+            actual=$(psql -v ON_ERROR_STOP=1 -tA \
+              -c "SELECT COUNT(*) FROM $1;")
+
+            if [ "$actual" != "$2" ]; then
+              echo "FAIL: $1 expected $2 rows, found $actual"
+              exit 1
+            fi
+
+            echo "PASS: $1 contains $actual rows"
+          }
+
+          check_count sector 7
+          check_count exchange 2
+          check_count company 10
+          check_count ticker_history 11
+          check_count data_source 3
+          check_count sentiment_model 1
+          check_count source_watermark 20
+
+      # Verify that PostgreSQL rejects invalid data
+      - name: Validate database constraints
+        run: |
+          psql -v ON_ERROR_STOP=1 \
+            -f tests/oltp_checks.sql
+
+
+  # ==========================================================
+  # JOB 4: DOCKER BUILD VALIDATION
+  # ==========================================================
+
+  docker-builds:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
+
+      # Verify the existing ingestion container builds
+      - name: Build ingestion image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Docker/Dockerfile.ingest
+          push: false
+          tags: cnde-ingest:ci
+
+      # Verify the Streamlit dashboard container builds
+      - name: Build Streamlit image
+        uses: docker/build-push-action@v6
+        with:
+          context: .
+          file: Docker/Dockerfile.streamlit
+          push: false
+          tags: cnde-streamlit:ci

@@ -1,0 +1,30 @@
+
+# Streamlit dashboard for the Financial News Sentiment & Price Platform.
+# Build from the repository root using:
+# docker build -f Docker/Dockerfile.streamlit -t finsent-dashboard .
+
+# Use the same Python version as our tested local environment
+FROM python:3.11-slim
+
+# Send application logs directly to the container output
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Install project dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the dashboard application and its supporting files
+COPY BI/ BI/
+
+# Copy the Streamlit theme configuration
+COPY .streamlit/config.toml .streamlit/config.toml
+
+# Expose the Streamlit application port
+EXPOSE 8501
+
+# Start the dashboard when the container runs
+CMD ["python", "-m", "streamlit", "run", "BI/app.py", "--server.address=0.0.0.0", "--server.port=8501", "--server.headless=true"]
