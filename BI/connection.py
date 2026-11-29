@@ -13,10 +13,11 @@ def get_connection(password=None):
     )
 
     return snowflake.connector.connect(
-        account="wizkdvg-mv10091",
-        user="ARIANA",
+        account=os.getenv("SNOWFLAKE_ACCOUNT", "wizkdvg-mv10091"),
+        user=os.getenv("SNOWFLAKE_USER", "ARIANA"),
         password=password,
-        warehouse="CNDE_WH",
+        warehouse=os.getenv("SNOWFLAKE_WAREHOUSE", "CNDE_WH"),
+        role=os.getenv("SNOWFLAKE_ROLE"),
         database="CNDE",
         schema="MART",
     )
