@@ -21,10 +21,9 @@ import sys
 import time
 from datetime import date, timedelta
 
-from dotenv import load_dotenv
-
 from common import LandingWriter, get_json, new_run_id
 from config import TICKERS
+from dotenv import load_dotenv
 
 URL = "https://finnhub.io/api/v1/company-news"
 CAP_THRESHOLD = 200   # a window returning this many or more is treated as possibly truncated
@@ -46,7 +45,7 @@ class Fetcher:
         articles = get_json(URL, params={"symbol": ticker, "from": start.isoformat(),
                                          "to": end.isoformat(), "token": self.key})
         if not isinstance(articles, list):
-            raise RuntimeError(f"unexpected response: {str(articles)[:150]}")
+            raise TypeError(f"unexpected response: {str(articles)[:150]}")
 
         if len(articles) >= CAP_THRESHOLD and start < end:
             mid = start + (end - start) // 2
@@ -101,7 +100,7 @@ def main():
                 window_start = window_end + timedelta(days=1)
             results.append((ticker, stats))
             print(f"  {ticker}: {stats['articles']:,} articles, {stats['calls']} calls")
-        except Exception as exc:  # one ticker failing shouldn't stop the others
+        except Exception as exc:  # one ticker failing shouldn't stop the others  # noqa: BLE001
             failures.append((ticker, str(exc)))
             print(f"  {ticker}: FAILED after {stats['calls']} calls - {exc}")
 

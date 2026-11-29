@@ -1,10 +1,9 @@
 """Shared helpers for ingestion scripts: HTTP with retries and landing-zone writes."""
 
 import json
-import os
 import time
 import uuid
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from pathlib import Path
 
 import requests
@@ -12,7 +11,7 @@ import requests
 
 def new_run_id() -> str:
     """Unique ID for one pipeline run, e.g. 20261124T201500Z-3f9a1c."""
-    return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
+    return datetime.now(UTC).strftime("%Y%m%dT%H%M%SZ") + "-" + uuid.uuid4().hex[:6]
 
 
 def get_json(url, params=None, headers=None, retries=4):
