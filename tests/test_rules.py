@@ -1,7 +1,12 @@
 import math
 from datetime import UTC, date, datetime
 
-from transform.rules import candidate_session_date, next_trading_day, normalize_headline, trading_date_for
+from transform.rules import (
+    candidate_session_date,
+    next_trading_day,
+    normalize_headline,
+    trading_date_for,
+)
 
 # Mon 2025-12-22 .. Fri 2026-01-02, with the 12-25 and 01-01 market holidays removed
 DAYS = [date(2025, 12, d) for d in (22, 23, 24, 26, 29, 30, 31)] + [date(2026, 1, 2)]

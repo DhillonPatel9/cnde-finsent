@@ -29,7 +29,7 @@ def get_connection(db_name=None):
     host = os.environ.get("DB_HOST")
     if host:
         return pg8000.dbapi.connect(user=user, password=password, host=host,
-                                    port=int(os.environ.get("DB_PORT", 5432)),
+                                    port=int(os.environ.get("DB_PORT", "5432")),
                                     database=db_name)
 
     global _connector
@@ -49,7 +49,8 @@ def close_connector():
 
 def run_sql_file(conn, path):
     """Execute a .sql file statement by statement (files must not contain functions)."""
-    sql = open(path).read()
+    with open(path) as f:
+        sql = f.read()
     statements = []
     for chunk in sql.split(";"):
         lines = [ln for ln in chunk.splitlines() if not ln.strip().startswith("--")]

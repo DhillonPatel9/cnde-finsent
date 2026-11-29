@@ -17,9 +17,9 @@ from datetime import date, timedelta
 from pathlib import Path
 
 import requests
+from config import TICKERS
 from dotenv import load_dotenv
 
-from config import TICKERS
 FIXTURES = Path("tests/fixtures")
 
 

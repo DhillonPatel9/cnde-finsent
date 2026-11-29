@@ -12,9 +12,8 @@ Usage (repo root, .venv active, .env filled in):
 import os
 from pathlib import Path
 
-from dotenv import load_dotenv
-
 from db import close_connector, get_connection, run_sql_file
+from dotenv import load_dotenv
 
 SQL_DIR = Path(__file__).resolve().parent.parent / "sql"
 TABLES = ["sector", "exchange", "company", "ticker_history", "data_source",

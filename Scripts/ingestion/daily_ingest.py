@@ -23,11 +23,10 @@ import sys
 import time
 from datetime import date, timedelta
 
-from dotenv import load_dotenv
-
 from backfill_news_finnhub import WINDOW_DAYS, Fetcher
 from common import LandingWriter, get_json, new_run_id
 from db import close_connector, get_connection
+from dotenv import load_dotenv
 
 TIINGO = "https://api.tiingo.com/tiingo/daily"
 OVERLAP_DAYS = {"tiingo": 5, "finnhub": 2}
@@ -119,7 +118,7 @@ def main():
                         records, files, new_wm = fetch_news(ticker, start, end, fetcher)
                     if records == 0:
                         status = "skipped"  # e.g. weekend/holiday: nothing new yet
-                except Exception as exc:  # log and continue with the next company
+                except Exception as exc:  # log and continue with the next company  # noqa: BLE001
                     status, error = "failed", str(exc)[:1000]
 
                 cur.execute("""

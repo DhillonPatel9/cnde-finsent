@@ -19,10 +19,9 @@ import sys
 import time
 from datetime import date
 
-from dotenv import load_dotenv
-
 from common import LandingWriter, get_json, new_run_id
 from config import TICKERS
+from dotenv import load_dotenv
 
 TIINGO = "https://api.tiingo.com/tiingo/daily"
 # Start one month before 2019 so the first 2019 trading day has a prior close for returns.
@@ -70,7 +69,7 @@ def main():
             results.append((ticker, len(prices), prices[0]["date"][:10],
                             prices[-1]["date"][:10], splits, meta.get("exchangeCode", "?")))
             print(f"  {ticker}: {len(prices):,} days written")
-        except Exception as exc:  # keep going; one bad ticker shouldn't kill the run
+        except Exception as exc:  # keep going; one bad ticker shouldn't kill the run  # noqa: BLE001
             failures.append((ticker, str(exc)))
             print(f"  {ticker}: FAILED - {exc}")
         time.sleep(1.5)  # well under Tiingo's free-tier limits
