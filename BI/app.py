@@ -255,10 +255,14 @@ def weighted_sentiment(data):
 def sentiment_gauge(score):
     """Create a gauge showing sentiment on a -1 to +1 scale."""
 
+    # Round before plotting so the gauge never shows a long raw float,
+    # even if the front end ignores the valueformat setting.
+    score = round(float(score), 3)
+
     fig = go.Figure(
         go.Indicator(
             mode="gauge+number",
-            value=float(score),
+            value=score,
             number={
                 "valueformat": "+.3f",
                 "font": {
@@ -298,7 +302,7 @@ def sentiment_gauge(score):
                         "width": 4,
                     },
                     "thickness": 0.85,
-                    "value": float(score),
+                    "value": score,
                 },
             },
         )

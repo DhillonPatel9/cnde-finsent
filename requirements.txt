@@ -5,6 +5,6 @@ python-dotenv
 huggingface_hub
 google-cloud-storage
 cloud-sql-python-connector[pg8000]
-streamlit==1.50.0
+streamlit==1.51.0
 snowflake-connector-python[pandas]
 plotly
