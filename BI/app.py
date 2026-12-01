@@ -1,4 +1,6 @@
 
+import os
+
 import pandas as pd
 import plotly.express as px
 import plotly.graph_objects as go
@@ -43,12 +45,19 @@ render_header()
 # 2. SNOWFLAKE CONNECTION
 # ============================================================
 
-st.sidebar.header("Data Connection")
+# Deployed (public) mode: the server supplies SNOWFLAKE_PASSWORD
+# (Cloud Run + Secret Manager), so visitors never need a password.
+# Local mode: ask for the password in the sidebar.
+SERVER_PASSWORD = os.getenv("SNOWFLAKE_PASSWORD")
 
-password = st.sidebar.text_input(
-    "Snowflake password",
-    type="password",
-)
+if SERVER_PASSWORD:
+    password = SERVER_PASSWORD
+else:
+    st.sidebar.header("Data Connection")
+    password = st.sidebar.text_input(
+        "Snowflake password",
+        type="password",
+    )
 
 
 def clear_session_data():
@@ -61,6 +70,17 @@ def clear_session_data():
         "dq_df",
     ]:
         st.session_state.pop(key, None)
+
+
+def show_snowflake_error(message, error):
+    """Show a friendly message plus Snowflake's reason.
+
+    Snowflake error messages never contain the password.
+    """
+
+    st.error(message)
+    reason = getattr(error, "msg", None) or str(error)
+    st.caption(f"Snowflake says: {reason}")
 
 
 if st.session_state.get("active_password") != password:
@@ -95,8 +115,10 @@ if "daily_df" not in st.session_state:
                 DAILY_COMPANY_QUERY
             )
 
-    except SnowflakeError:
-        st.error("Unable to retrieve data from Snowflake.")
+    except SnowflakeError as error:
+        show_snowflake_error(
+            "Unable to retrieve data from Snowflake.", error
+        )
         st.stop()
 
 st.sidebar.success("Market data loaded")
@@ -856,9 +878,9 @@ with tab4:
                     date_range[1],
                 )
 
-        except SnowflakeError:
+        except SnowflakeError as error:
             st.session_state.pop("headline_df", None)
-            st.error("Unable to retrieve headlines.")
+            show_snowflake_error("Unable to retrieve headlines.", error)
 
     current_filters = (
         selected_ticker,
@@ -1114,9 +1136,11 @@ with tab5:
                         DATA_QUALITY_QUERY
                     )
 
-            except SnowflakeError:
+            except SnowflakeError as error:
                 st.session_state.pop("dq_df", None)
-                st.error("Unable to retrieve quality checks.")
+                show_snowflake_error(
+                    "Unable to retrieve quality checks.", error
+                )
 
         if "dq_df" in st.session_state:
 
