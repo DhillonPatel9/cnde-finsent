@@ -8,3 +8,4 @@ cloud-sql-python-connector[pg8000]
 streamlit==1.50.0
 snowflake-connector-python[pandas]
 plotly
+sqlfluff==4.5.0
