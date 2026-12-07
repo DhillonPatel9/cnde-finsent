@@ -64,7 +64,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install SQLFluff
-        run: python -m pip install sqlfluff
+        run: python -m pip install sqlfluff==4.5.0
 
       # Validate Snowflake warehouse SQL
       - name: Snowflake SQL linting
