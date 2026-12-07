@@ -70,10 +70,10 @@ jobs:
       - name: Snowflake SQL linting
         run: |
           python -m sqlfluff lint --dialect snowflake \
-            analytics.sql \
-            snowflake_ddl.sql \
-            snowflake_load.sql \
-            snowflake_task.sql
+            Scripts/sql/analytics.sql \
+            Scripts/sql/snowflake_ddl.sql \
+            Scripts/sql/snowflake_load.sql \
+            Scripts/sql/snowflake_task.sql
 
       # Preserve existing PostgreSQL formatting conventions
       - name: PostgreSQL SQL linting
