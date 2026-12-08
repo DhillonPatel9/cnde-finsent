@@ -1,0 +1,19 @@
+# Builds the Streamlit dashboard image with Cloud Build (no local Docker needed).
+# Run from the repository root:
+#   gcloud builds submit --config Docker/cloudbuild.streamlit.yaml .
+# BuildKit is enabled so Docker uses Docker/Dockerfile.streamlit.dockerignore
+# (which keeps BI/ in the image) instead of the root .dockerignore used by the
+# ingestion image.
+steps:
+  - name: gcr.io/cloud-builders/docker
+    env:
+      - DOCKER_BUILDKIT=1
+    args:
+      - build
+      - -f
+      - Docker/Dockerfile.streamlit
+      - -t
+      - us-central1-docker.pkg.dev/$PROJECT_ID/cnde/finsent-dashboard:latest
+      - .
+images:
+  - us-central1-docker.pkg.dev/$PROJECT_ID/cnde/finsent-dashboard:latest
