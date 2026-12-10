@@ -91,13 +91,15 @@ Python 3.12, Git, the Google Cloud CLI, the Databricks CLI, a Databricks workspa
 git clone https://github.com/DhillonPatel9/cnde-finsent.git
 cd cnde-finsent
 python -m venv .venv
-source .venv/bin/activate          # Windows PowerShell: .venv\Scripts\Activate.ps1
+source .venv/bin/activate
 pip install -r requirements.txt
-cp .env.example .env               # fill in keys and database settings; never commit .env
-python -m pytest -q tests          # all tests should pass
+cp .env.example .env
+python -m pytest -q tests
 ```
 
-`.env` keys: `FINNHUB_API_KEY, TIINGO_API_KEY, HF_TOKEN, GCS_BUCKET, INSTANCE_CONNECTION_NAME, DB_USER, DB_PASSWORD, DB_NAME, GOOGLE_CLOUD_PROJECT`.
+On Windows PowerShell, activate with `.venv\Scripts\Activate.ps1`. All tests should pass.
+
+Fill in `.env` (never commit it) with: `FINNHUB_API_KEY, TIINGO_API_KEY, HF_TOKEN, GCS_BUCKET, INSTANCE_CONNECTION_NAME, DB_USER, DB_PASSWORD, DB_NAME, GOOGLE_CLOUD_PROJECT`.
 
 ```bash
 gcloud auth login
@@ -107,28 +109,33 @@ gcloud config set project <your-project-id>
 
 ### 1. Ingestion and Cloud SQL
 
+Run these in order. Before `daily_ingest.py`, extract FNSPID with `Scripts/ingestion/extract_fnspid.py` (in Colab) and upload the Parquet to `landing/source=fnspid/`.
+
 ```bash
-python Scripts/ingestion/smoke_test_apis.py        # check API keys
-python Scripts/ingestion/setup_oltp.py             # create the Cloud SQL schema and seed reference data
-python Scripts/ingestion/backfill_prices.py        # Tiingo price history
-python Scripts/ingestion/backfill_news_finnhub.py  # Finnhub news (adaptive window splitting)
-# FNSPID: run Scripts/ingestion/extract_fnspid.py (in Colab) and upload the Parquet to landing/source=fnspid/
-python Scripts/ingestion/daily_ingest.py           # one incremental run locally
-bash Docker/deploy_ingest.sh                       # build the image and deploy the Cloud Run job + scheduler
+python Scripts/ingestion/smoke_test_apis.py
+python Scripts/ingestion/setup_oltp.py
+python Scripts/ingestion/backfill_prices.py
+python Scripts/ingestion/backfill_news_finnhub.py
+python Scripts/ingestion/daily_ingest.py
+bash Docker/deploy_ingest.sh
 ```
 
 ### 2. Profiling
 
 ```bash
 gcloud storage rsync -r gs://<bucket>/landing ./data/landing
-python Scripts/profiling/profile_landing.py --local ./data   # writes Docs/profiling/landing_profile.md
+python Scripts/profiling/profile_landing.py --local ./data
 ```
+
+This writes `Docs/profiling/landing_profile.md`.
 
 ### 3. Databricks (Bronze → Silver → FinBERT → Gold)
 
+Log in, then copy the landing files into the Unity Catalog volume (the landing sync):
+
 ```bash
 databricks auth login --host https://<workspace>.cloud.databricks.com
-databricks fs cp -r ./data/landing dbfs:/Volumes/cnde/finsent/landing --overwrite   # landing sync
+databricks fs cp -r ./data/landing dbfs:/Volumes/cnde/finsent/landing --overwrite
 ```
 
 Connect the repo as a Databricks **Git folder**, then run these notebooks in order on **Serverless** compute:
@@ -168,9 +175,11 @@ gcloud storage buckets add-iam-policy-binding gs://<bucket> \
 Run locally (prompts for the Snowflake password in the sidebar unless `SNOWFLAKE_PASSWORD` is set):
 
 ```bash
-export SNOWFLAKE_USER=<user> SNOWFLAKE_ROLE=<role>    # PowerShell: $env:SNOWFLAKE_USER = "<user>"
+export SNOWFLAKE_USER=<user> SNOWFLAKE_ROLE=<role>
 python -m streamlit run BI/app.py
 ```
+
+On Windows PowerShell, set variables with `$env:SNOWFLAKE_USER = "<user>"`.
 
 Deploy publicly with a read-only Snowflake user whose password lives in Secret Manager:
 
