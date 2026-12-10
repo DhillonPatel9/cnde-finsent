@@ -54,8 +54,6 @@ flowchart LR
 | Serving (OLAP) | Snowflake star schema | Governed analyst SQL with compute isolated from the pipeline |
 | Dashboard | Streamlit on Cloud Run | Public, scales to zero, read-only Snowflake user |
 
-**Deviation from the original plan:** Databricks Free Edition runs on AWS and cannot read GCS directly, so landing files are synced into a Unity Catalog volume with the Databricks CLI ("landing sync"), and Gold returns to GCS the same way for Snowflake.
-
 ## Results at a glance
 
 | Stage | Rows |
@@ -209,18 +207,3 @@ Run `Scripts/analysis/eda_correlations` in Databricks (Spearman correlations, ev
 - FNSPID timestamps are date-only, so same-day look-ahead cannot be ruled out for historical news.
 - Some Finnhub articles are tagged to companies they only mention.
 - 8 NVDA single-day API requests hit Finnhub's ~250-article cap.
-
-## Team
-
-| Member | Area |
-|---|---|
-| Dhillon Patel | Ingestion, Cloud SQL (OLTP), repository and CI |
-| Fernando Barrios | Profiling, Databricks Bronze/Silver/Gold, FinBERT + MLflow, dashboard deployment |
-| Ariana Rodriguez | Snowflake star schema, dashboard |
-| Riccardo Serafin | Business case, analysis and recommendations |
-
-_Confirm the areas above match who built what before submitting._
-
-## References
-
-See [`References.md`](References.md).
