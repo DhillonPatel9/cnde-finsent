@@ -1,4 +1,5 @@
 
+import os
 from pathlib import Path
 from unittest.mock import MagicMock, patch
 
@@ -51,7 +52,7 @@ def sample_data():
 # ============================================================
 
 def launch_dashboard(data):
-    """Run the dashboard without connecting to Snowflake."""
+    """Run the dashboard in deployed mode without connecting to Snowflake."""
 
     mock_connection = MagicMock()
 
@@ -62,7 +63,12 @@ def launch_dashboard(data):
 
     mock_cursor.fetch_pandas_all.return_value = data
 
-    with patch(
+    # Deployed mode: the server supplies the password, so there is no
+    # sidebar input. A fake value keeps the test identical on every
+    # machine (local .env or CI). Real connections are mocked below.
+    fake_env = {"SNOWFLAKE_PASSWORD": "test-password"}
+
+    with patch.dict(os.environ, fake_env), patch(
         "snowflake.connector.connect",
         return_value=mock_connection,
     ):
@@ -72,11 +78,6 @@ def launch_dashboard(data):
         )
 
         app.run()
-
-        # Supply a fake password for the simulated connection
-        app.sidebar.text_input[0].set_value(
-            "test-password"
-        ).run()
 
     return app
 
