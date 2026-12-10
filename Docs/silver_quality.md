@@ -46,3 +46,7 @@ The Spark logic is checked against the unit-tested Python reference (`Scripts/tr
 Two engine differences were found and fixed during development, both worth noting as lessons learned:
 1. Databricks Photon (RE2 regex) reads the inline flag `(?U)` as "ungreedy", where Java reads it as "Unicode". Whitespace collapsing silently failed for 6.6% of headlines. Fixed by using only flag-free patterns.
 2. Non-breaking spaces (`\xa0`) were being deleted, merging words ("isacm"). They now become spaces.
+
+## Missing values and imputation
+
+We do not impute missing values. Sentiment stays NULL on days with no articles (never 0, which would wrongly read as neutral). `daily_return` is NULL on each company's first trading day and `next_day_return` on its last. Headlines with no publisher (87% of FNSPID) map to an "unknown" member (key −1) in Snowflake instead of being dropped. Days in the 2024–2025 news gap keep their prices and are flagged `news_coverage = 'gap'`.
