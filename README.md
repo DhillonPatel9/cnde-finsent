@@ -1,7 +1,5 @@
 # FinSent Analytics: Financial News Sentiment & Price Platform
 
-![CI](https://github.com/DhillonPatel9/cnde-finsent/actions/workflows/ci.yml/badge.svg)
-
 **ADSP 31011 Cloud Native Data Engineering · UChicago MS in Applied Data Science · Autumn 2026**
 Riccardo Serafin · Ariana Rodriguez · Fernando Barrios · Dhillon Patel
 
