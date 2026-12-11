@@ -31,11 +31,11 @@ After both passes, residual duplicate rate is 0%, inside the < 1% target.
 
 **5. Completeness is high on key fields.** Zero nulls on id, datetime, headline, url (Finnhub), title/URL/date (FNSPID) and all OHLCV fields. Blanks: Finnhub summary 1.7%, image 4.8%; FNSPID `Lsa_summary` 12.8%; **FNSPID `Publisher` 87.2% blank**. FinBERT scores headlines only, so summaries are not critical, but `dim_news_source` will map most FNSPID rows to the unknown member (−1).
 
-**6. Finnhub truncation is limited to NVDA.** 8 NVDA single-day files returned ≥ 250 articles (likely truncated); 5 NVDA UTC days have ≥ 250 unique articles. No other ticker came close (next highest daily max: INTC 232). No multi-day daily-run files hit the cap. The handoff's figure of 80 NVDA capped days does not match this threshold; it may have used a lower cutoff. Open item: confirm with the backfill logs.
+**6. Finnhub truncation is limited to NVDA.** 8 NVDA single-day files returned ≥ 250 articles (likely truncated); 5 NVDA UTC days have ≥ 250 unique articles. No other ticker came close (next highest daily max: INTC 232). No multi-day daily-run files hit the cap.
 
 **7. Corporate actions confirmed.** GOOG 20:1 (2022-07-18), NVDA 4:1 (2021-07-20) and 10:1 (2024-06-10), WMT 3:1 (2024-02-26). MRK 1.048 on 2021-06-03 is the Organon spin-off adjustment, not a split. Use `adjClose` for all returns. AMD pays no dividend; BA's last dividend was 2020-02-13 (suspension).
 
-**8. Prices pass sanity checks.** No high < low, no close outside the day's range, no non-positive prices, no zero volume, no adjusted daily move above 50%. The largest moves (NVDA +31.5% on 2026-11-23, INTC −28.6% on 2026-10-30) are candidates for the step 19 event study; spot-check them against an external source.
+**8. Prices pass sanity checks.** No high < low, no close outside the day's range, no non-positive prices, no zero volume, no adjusted daily move above 50%. The largest moves (NVDA +31.5% on 2026-11-23, INTC −28.6% on 2026-10-30 are listed in `price_top_moves.csv`.
 
 **9. Volume skew is large.** Finnhub: NVDA ~52K articles/year vs DIS ~3.5K (14.9×). FNSPID is more even (2.9×). Daily-average sentiment for low-volume tickers rests on few articles (DIS median 7/day), so dashboards should show article counts beside sentiment.
 

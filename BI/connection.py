@@ -14,7 +14,7 @@ def get_connection(password=None):
 
     return snowflake.connector.connect(
         account=os.getenv("SNOWFLAKE_ACCOUNT", "wizkdvg-mv10091"),
-        user=os.getenv("SNOWFLAKE_USER", "ARIANA"),
+        user=os.getenv("SNOWFLAKE_USER"),
         password=password,
         warehouse=os.getenv("SNOWFLAKE_WAREHOUSE", "CNDE_WH"),
         role=os.getenv("SNOWFLAKE_ROLE"),
